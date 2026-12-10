@@ -1,13 +1,17 @@
 [project]
 name = "ai-support-agent"
 version = "0.1.0"
-description = "AI support agent: triage and chat for customer support, behind a FastAPI API."
+description = "AI support agent for online stores: triage, chat and answers from store documents, behind a FastAPI API."
 readme = "README.md"
 authors = [
     { name = "Nadeem Dev."}
 ]
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "fastapi[standard]>=0.166.0",
+    "openai>=3.66.0",
+    "pydantic-settings>=2.16.4",
+]
 
 [project.scripts]
 ai-support-agent = "ai_support_agent:main"

@@ -14,21 +14,29 @@ Python 3.14, uv, FastAPI, Pydantic, pydantic-settings, OpenAI Python SDK
 
 ## Commands
 
-- Install: `uv sync`
-- Test: `uv run pytest`
-- Lint and format: `uv run ruff check --fix` then `uv run ruff format`
+Use the `Makefile`; run `make help` for the full list.
+
+- Install: `make install`
+- Start the API: `make dev`
+- Test: `make test`
+- Fix code style: `make format`
+- Before every commit: `make check` (lint, format check and tests must pass)
 
 ## Workflow
 
 Every feature, bug or incident gets a folder `docs/specs/NNN-name/`:
 
-1. `intent.md`: what is wanted, why, constraints. A human approves it.
-2. `spec.md`: requirements, design, acceptance criteria. A human approves it.
-3. `plan.md`: files, steps, test plan. A human approves it.
-4. Build only from an approved plan. Each step ends with passing tests and a
-   clean ruff check.
+1. `intent.md`: what is wanted, why, constraints, in the product owner's own
+   words. Status: draft → approved.
+2. `spec.md`: requirements, design, acceptance criteria. Status: draft →
+   approved.
+3. `plan.md`: files, steps, test plan. Status: draft → approved → built →
+   tested.
+4. Build only from an approved plan. Each step ends with `make check` passing.
 
-Never write code for work that has no approved plan.
+A chore (tooling, docs) needs only `plan.md`. Never write code for work that
+has no approved plan. Use the `new-spec` skill (`.claude/skills/new-spec/`) to
+write these files; its `assets/` hold the templates.
 
 ## Layout
 

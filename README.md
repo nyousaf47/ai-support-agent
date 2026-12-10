@@ -28,7 +28,11 @@ OpenAI optional), pytest, ruff.
 ## Run locally
 
 ```bash
-uv sync
+make install
 cp .env.example .env    # then add your API key
-uv run pytest
+make test
+make dev                # then open http://127.0.0.1:8000/health
 ```
+
+Run `make help` to see every command. Run them from the repo root, so the app
+finds `.env`.
